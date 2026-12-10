@@ -48,3 +48,6 @@ secrets/
 data/
 datasets/
 backups/
+
+# Database lokal
+/database/

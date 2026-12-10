@@ -1,0 +1,35 @@
+log_id,waktu,aktor,komponen,aksi,objek,hasil,korelasi_id,keterangan
+1,2026-08-25T09:27:00,mahasiswa_demo,starter_api,baca_nilai,MHS-SYN-0002,berhasil,4190322560fa,4 catatan
+2,2026-08-25T09:45:00,mahasiswa_demo,starter_api,baca_nilai,MHS-SYN-0002,berhasil,4c1d758799aa,4 catatan
+3,2026-08-25T10:02:00,mahasiswa_demo,starter_api,baca_nilai,MHS-SYN-0002,berhasil,f2bfc70222ff,4 catatan
+4,2026-08-25T10:30:00,mahasiswa_demo,starter_api,baca_nilai,MHS-SYN-0002,berhasil,8c6fb6a472cf,4 catatan
+5,2026-08-25T10:58:00,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0031,berhasil,0f5cbad14556,4 catatan
+6,2026-08-25T11:01:00,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0002,berhasil,24329ed11b33,4 catatan
+7,2026-08-25T11:05:00,analis_demo,starter_api,baca_ringkasan,v_ringkasan_kelulusan,berhasil,b3d2d4d13fea,126 sel
+8,2026-08-25T11:20:00,mahasiswa_demo,starter_api,baca_nilai,MHS-SYN-0002,berhasil,b0e6463ae58e,4 catatan
+9,2026-08-25T12:18:00,mahasiswa_demo,starter_api,baca_nilai,MHS-SYN-0002,berhasil,ab47f556ede7,4 catatan
+10,2026-08-25T13:18:00,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0004,berhasil,73783deb8f0f,4 catatan
+11,2026-08-25T13:40:00,anonim,starter_api,autentikasi,/nilai/MHS-SYN-0002,ditolak,25cc7ba94882,kunci API tidak dikenali
+12,2026-08-25T13:41:00,mahasiswa_demo,starter_api,baca_nilai,MHS-SYN-0002,berhasil,7b8426394a17,4 catatan
+13,2026-08-26T01:00:00,operator_pipeline,pipeline,gerbang_keutuhan,akademik_sintetik_raw.csv,berhasil,15c57e6c5bf2,sha256=d742d3d6f004802f
+14,2026-08-26T01:00:02,operator_pipeline,pipeline,validasi,hasil_pipeline.csv,berhasil,90279971ce1c,diterima=808 dikarantina=23
+15,2026-08-26T01:00:06,operator_pipeline,pipeline,muat,hasil_pipeline.csv,berhasil,956b2ea9576c,batch=b3b84cfdb4fc baris=808 sha256=329eba7e1ec71dfa
+16,2026-08-26T02:03:22,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0013,berhasil,06ed7362888a,4 catatan
+17,2026-08-26T02:03:26,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0019,berhasil,2598f0b92915,4 catatan
+18,2026-08-26T02:03:29,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0001,ditolak,3c0beff98cc9,peran dosen_wali
+19,2026-08-26T02:03:43,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0020,berhasil,3770395bebf0,4 catatan
+20,2026-08-26T02:03:52,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0004,berhasil,fe4cb6627cac,4 catatan
+21,2026-08-26T02:04:00,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0015,berhasil,05d39b40273c,4 catatan
+22,2026-08-26T02:04:04,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0007,ditolak,00b2025d0b5f,peran dosen_wali
+23,2026-08-26T02:04:16,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0002,berhasil,492d63cfdcc3,4 catatan
+24,2026-08-26T02:04:28,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0033,berhasil,b86534078361,4 catatan
+25,2026-08-26T02:04:38,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0036,berhasil,fa01dd849606,4 catatan
+26,2026-08-26T02:04:41,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0008,ditolak,15aff7ac5f6d,peran dosen_wali
+27,2026-08-26T02:04:45,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0034,berhasil,1ce753349cc5,4 catatan
+28,2026-08-26T02:04:58,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0018,berhasil,c5fcd7c0ca8c,4 catatan
+29,2026-08-26T02:05:05,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0031,berhasil,f18ff61326b2,4 catatan
+30,2026-08-26T02:05:09,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0009,ditolak,c4be6e09f86e,peran dosen_wali
+31,2026-08-26T02:05:17,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0005,berhasil,cf141c58219a,4 catatan
+32,2026-08-26T02:05:19,dosen_wali_demo,starter_api,baca_nilai,MHS-SYN-0003,ditolak,9bae96839275,peran dosen_wali
+33,2026-08-26T02:05:28,dosen_wali_demo,starter_api,baca_ringkasan,v_ringkasan_kelulusan,berhasil,ed45495e7335,126 sel
+34,2026-08-26T09:15:00,auditor,starter_api,tinjau_log,log_aktivitas,berhasil,f1eef3562a48,tinjauan mingguan; lonjakan ditolak dari satu aktor

@@ -315,6 +315,35 @@ async def galat_http(
 
 
 # ---------------------------------------------------------------------
+# Basis data tidak tersedia (P14 — remediasi TEMUAN-01)
+# ---------------------------------------------------------------------
+
+@app.exception_handler(basis_data.BasisDataTidakSiap)
+async def galat_basis_data(
+    request: Request,
+    exc: basis_data.BasisDataTidakSiap,
+) -> JSONResponse:
+    """Basis data tak terjangkau: 503 generik untuk pengguna, detail ke log."""
+
+    pencatatan.catat(
+        aktor="layanan",
+        aksi=request.method.lower(),
+        objek=request.url.path,
+        hasil="gagal",
+        korelasi_id=korelasi(request),
+        keterangan="BasisDataTidakSiap",
+    )
+
+    return JSONResponse(
+        status_code=503,
+        content=skema.Galat(
+            pesan="layanan sementara tidak tersedia",
+            korelasi_id=korelasi(request),
+        ).model_dump(),
+    )
+
+
+# ---------------------------------------------------------------------
 # Penanganan galat tak terduga
 # ---------------------------------------------------------------------
 

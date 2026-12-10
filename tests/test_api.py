@@ -196,11 +196,40 @@ def test_negatif_pilihan_anda_2(klien):
     assert respons.status_code == 422
 
 
-def test_negatif_pilihan_anda_3(klien):
-    """Arah pengurutan selain ASC dan DESC harus ditolak."""
+def test_pencarian_nilai_ditolak_untuk_mahasiswa(klien):
+    """Mahasiswa tidak boleh mencari catatan nilai perorangan."""
     respons = klien.get(
-        "/nilai",
-        headers=kunci("API_KEY_DOSEN_WALI"),
-        params={"arah": "RANDOM"},
+        "/nilai?batas=50",
+        headers=kunci("API_KEY_MAHASISWA"),
     )
-    assert respons.status_code == 400
+    assert respons.status_code == 403
+
+
+# =====================================================================
+# P14 — UJI-15: basis data tidak tersedia
+# ---------------------------------------------------------------------
+# Diharapkan (ditulis sebelum dijalankan): saat MySQL tidak dapat
+# dihubungi, API menjawab 503 dengan pesan generik, dan respons tidak
+# membocorkan detail internal (nama akun, port, alamat host, nama pustaka).
+# =====================================================================
+
+def test_basis_data_mati_dijawab_503_tanpa_detail(monkeypatch):
+    from api import basis_data
+
+    def gagal(*args, **kwargs):
+        raise basis_data.BasisDataTidakSiap(
+            "tidak dapat terhubung sebagai app_service "
+            "(2003: Can't connect to MySQL server on '127.0.0.1:8889')"
+        )
+
+    monkeypatch.setattr(basis_data, "nilai_satu_mahasiswa", gagal)
+    klien_galat = TestClient(app, raise_server_exceptions=False)
+    respons = klien_galat.get(
+        f"/nilai/{MILIK_SENDIRI}",
+        headers=kunci("API_KEY_MAHASISWA"),
+    )
+
+    assert respons.status_code == 503
+    isi = respons.text.lower()
+    for bocoran in ("app_service", "8889", "127.0.0.1", "mysql"):
+        assert bocoran not in isi

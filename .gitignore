@@ -26,3 +26,25 @@ data/processed/ringkasan-*.csv.sha256
 backup/
 *.sql.gz
 *.dump
+
+# Database dan file lokal
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Rahasia dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.aws/
+
+# Data dan bukti lokal
+data/
+datasets/
+backups/

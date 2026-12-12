@@ -1,6 +1,6 @@
 # Register Bukti Pengujian — Pertemuan 14
 
-Dikumpulkan otomatis oleh `kumpulkan_bukti_p14.py` pada 2026-12-10 13:30.
+Dikumpulkan otomatis oleh `kumpulkan_bukti_p14.py` pada 2026-12-10 13:49.
 Ini bukti mentah; triase, remediasi, dan risiko residual ditulis pada worksheet.
 
 | ID | Jenis | Risiko | Kontrol | Pertemuan | Diharapkan | Diperoleh | Status |

@@ -286,3 +286,23 @@ Sebelum mengumpulkan artefak apa pun dari folder ini:
 
 Daftar lengkap tersedia pada
 [Rubrik dan Security Checklist](<../../05_Asesmen dan Rubrik/Rubrik dan Security Checklist - Secure Academic Data Pipeline.md>).
+
+## 9. Menjalankan proyek Kelompok 6
+
+Kondisi awal demo: MySQL menyala (MAMP, port 8889), basis data sudah dibuat dari `database/`, `.env` terisi dari `.env.example` dengan `DB_PORT` sesuai komputer Anda.
+
+```bash
+source .venv/bin/activate                  # macOS/Linux
+python -m pip install -r requirements.txt
+python tools/periksa_aset_proyek.py
+python -m pipeline.validasi && python -m pipeline.muat && python -m pipeline.ringkas
+python -m pytest tests/
+uvicorn api.main:app --port 8000
+python starter/periksa_integrasi_p11.py
+python starter/kumpulkan_bukti_p14.py
+python starter/periksa_kesiapan_demo.py
+```
+
+Dokumentasi risiko, kontrol, dan hasil uji ada di `docs/`.
+
+**Batasan:** hanya untuk `localhost` dan data sintetik; tanpa TLS, pembatasan laju, atau peringatan otomatis; manifest belum ditandatangani.

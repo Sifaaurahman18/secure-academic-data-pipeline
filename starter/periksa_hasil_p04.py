@@ -339,7 +339,8 @@ def main() -> None:
         from mysql.connector import Error as MySQLError
     except ImportError:
         print("\nGAGAL: pustaka mysql-connector-python belum terpasang.")
-        print("  Jalankan: python -m pip install mysql-connector-python")
+        print(f"  Python yang menjalankan skrip ini: {sys.executable}")
+        print(f'  Pasang dengan Python yang sama: "{sys.executable}" -m pip install mysql-connector-python')
         raise SystemExit(1)
 
     host = os.environ.get("DB_HOST", "127.0.0.1")

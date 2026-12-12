@@ -76,7 +76,12 @@ def cari_mahasiswa(kursor, kata_kunci: str) -> list:
     Setelah execute(), ambil seluruh barisnya dengan kursor.fetchall() dan
     kembalikan hasilnya.
     """
-    raise NotImplementedError("TODO 1 belum dikerjakan: cari_mahasiswa()")
+    kursor.execute(
+        "SELECT kode_mahasiswa, program_studi, semester, kode_mk, nilai_angka "
+        "FROM v_nilai_mahasiswa WHERE kode_mahasiswa = %s",
+        (kata_kunci,),
+    )
+    return kursor.fetchall()
 
 
 # ---------------------------------------------------------------------
@@ -106,7 +111,15 @@ def urutkan_aman(kursor, kolom: str, arah: str = "ASC") -> list:
     Hindari kata WHERE, VALUES, dan SET di dalam f-string, karena pemeriksa
     menandai f-string yang memuatnya. Ambil barisnya dengan kursor.fetchall().
     """
-    raise NotImplementedError("TODO 2 belum dikerjakan: urutkan_aman()")
+    if kolom not in KOLOM_URUT_DIIZINKAN:
+        raise ValueError(f"kolom harus salah satu dari {KOLOM_URUT_DIIZINKAN}")
+    if arah not in ARAH_DIIZINKAN:
+        raise ValueError(f"arah harus salah satu dari {ARAH_DIIZINKAN}")
+    kursor.execute(
+        "SELECT kode_mahasiswa, program_studi, semester, kode_mk, nilai_angka "
+        f"FROM v_nilai_mahasiswa ORDER BY {kolom} {arah} LIMIT 10"
+    )
+    return kursor.fetchall()
 
 
 # ---------------------------------------------------------------------
@@ -136,7 +149,14 @@ def bersihkan_keterangan(teks: str) -> str:
 
     Kembalikan teks yang sudah bersih. Modul `re` sudah diimpor di atas.
     """
-    raise NotImplementedError("TODO 3 belum dikerjakan: bersihkan_keterangan()")
+    teks = re.sub(
+        r"([\w-]*(?:password|sandi|token|secret|kunci)[\w-]*=)\S+",
+        r"\1***",
+        teks,
+        flags=re.IGNORECASE,
+    )
+    teks = re.sub(r"[A-Za-z0-9+/=_-]{32,}", "***", teks)
+    return teks[:PANJANG_KETERANGAN_MAKS]
 
 
 # ---------------------------------------------------------------------
@@ -169,7 +189,13 @@ def ringkasan_tabel(kursor) -> dict:
     kursor.fetchone() mengembalikan satu baris sebagai tuple; unsur pertamanya
     [0], kedua [1]. Pada hasil CHECKSUM TABLE, nilai checksum ada di [1].
     """
-    raise NotImplementedError("TODO 4a belum dikerjakan: ringkasan_tabel()")
+    ringkasan = {}
+    for tabel in TABEL_DIPERIKSA:
+        kursor.execute(f"SELECT COUNT(*) FROM {tabel}")
+        jumlah = kursor.fetchone()[0]
+        kursor.execute(f"CHECKSUM TABLE {tabel}")
+        ringkasan[tabel] = (jumlah, kursor.fetchone()[1])
+    return ringkasan
 
 
 def bandingkan(asal: dict, pulih: dict) -> list:
@@ -187,7 +213,17 @@ def bandingkan(asal: dict, pulih: dict) -> list:
     Sertakan nama tabel dan kedua nilainya pada setiap pesan agar petugas
     dapat menelusuri penyebab kegagalan pemulihan.
     """
-    raise NotImplementedError("TODO 4b belum dikerjakan: bandingkan()")
+    perbedaan = []
+    for tabel, (jumlah, checksum) in asal.items():
+        if tabel not in pulih:
+            perbedaan.append(f"{tabel}: tidak ada pada hasil pemulihan")
+            continue
+        jumlah_pulih, checksum_pulih = pulih[tabel]
+        if jumlah != jumlah_pulih:
+            perbedaan.append(f"{tabel}: jumlah baris {jumlah} menjadi {jumlah_pulih}")
+        elif checksum != checksum_pulih:
+            perbedaan.append(f"{tabel}: checksum {checksum} menjadi {checksum_pulih}")
+    return perbedaan
 
 
 # ---------------------------------------------------------------------

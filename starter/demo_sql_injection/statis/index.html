@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Academic Pipeline | Demo SQL Injection P07</title>
+  <link rel="icon" href="/statis/database.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/statis/tampilan.css">
+  <script src="/statis/demo.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="/statis/database.svg" alt="" width="28" height="28"><div><strong>Academic Pipeline</strong><span>Keamanan Data / P07</span></div></div>
+    <div class="environment"><span class="dot"></span>MySQL lokal / data sintetik</div>
+  </header>
+  <main>
+    <section class="heading">
+      <div><h1>Pencarian nilai mahasiswa</h1><p>Masukan yang sama, dua cara menyusun query.</p></div>
+      <div class="connection"><span id="status" role="status">Memeriksa koneksi...</span><button id="periksa" type="button">Periksa koneksi</button></div>
+    </section>
+    <div class="database-line"><code>secure_academic_lab</code><span>Akun: <code>app_service</code></span><span>View: <code>v_nilai_mahasiswa</code></span></div>
+    <div id="masalah-koneksi" class="notice error" role="alert" hidden></div>
+    <form id="pencarian">
+      <fieldset id="skenario"><legend>Contoh masukan</legend>
+        <label><input type="radio" name="skenario" value="biasa" checked><span>Kode biasa</span></label>
+        <label><input type="radio" name="skenario" value="or"><span>Syarat selalu benar</span></label>
+        <label><input type="radio" name="skenario" value="union"><span>Baca view lain</span></label>
+        <label><input type="radio" name="skenario" value="petik"><span>Petik tunggal</span></label>
+      </fieldset>
+      <p id="catatan-skenario" class="scenario-note"></p>
+      <label class="input-label" for="masukan">Kode mahasiswa / masukan uji</label>
+      <textarea id="masukan" name="masukan" rows="3" maxlength="1000" required spellcheck="false" autocapitalize="off">MHS-SYN-0007</textarea>
+      <div class="actions"><span id="pesan-proses" role="status">Menunggu koneksi MySQL.</span><button class="primary" id="bandingkan" type="submit" disabled>Bandingkan hasil</button></div>
+    </form>
+    <div id="galat-permintaan" class="notice error" role="alert" hidden></div>
+    <section id="hasil" class="results" aria-label="Perbandingan versi rentan dan aman" aria-busy="false"></section>
+    <section class="reading">
+      <h2>Yang perlu diamati</h2>
+      <p>Bandingkan teks setelah <code>WHERE</code>. Pada versi rentan, isi masukan menjadi bagian perintah SQL. Pada versi aman, <code>%s</code> tetap menjadi penanda dan masukan dikirim terpisah sebagai nilai.</p>
+      <p>Hasil pencarian tetap mengikuti hak akun <code>app_service</code>. Query berparameter perlu dilengkapi pemeriksaan hak pengguna pada aplikasi sebenarnya.</p>
+    </section>
+    <footer>Laboratorium lokal P07. Koneksi MySQL memakai transaksi hanya-baca; hasil layar dibatasi 100 baris.</footer>
+  </main>
+  <template id="template-hasil">
+    <article class="result">
+      <header class="result-heading"><div><span class="version-label"></span><h2></h2></div><strong class="row-count">Belum dijalankan</strong></header>
+      <div class="query-section"><h3>Query SQL</h3><pre class="sql">Menunggu pencarian.</pre><h3>Parameter terpisah</h3><pre class="params">-</pre></div>
+      <details class="source"><summary>Kode Python yang membedakan</summary><pre class="python"></pre></details>
+      <div class="table-caption"><h3>Hasil MySQL</h3><span class="timing"></span></div>
+      <p class="result-message" role="status">Belum ada hasil.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel hasil pencarian" hidden><table><thead><tr><th>Kode mahasiswa</th><th>Program studi</th><th>Semester</th><th>Mata kuliah</th><th>Nilai</th></tr></thead><tbody></tbody></table></div>
+    </article>
+  </template>
+</body>
+</html>
